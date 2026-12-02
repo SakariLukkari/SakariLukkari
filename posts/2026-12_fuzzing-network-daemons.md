@@ -2,11 +2,11 @@
 
 *Sakari Lukkari – December 2026*
 
-Over the past few weeks I have been fuzzing small network daemons in my spare time: DHCP and DHCPv6 clients and servers, pppd, miniupnpd, a PTP implementation and libcsp (the CubeSat Space Protocol library). They have a lot in common. They are written in C, they are fed by whatever happens to be on the link, and they are poor targets for a "bytes in, parse, return" fuzzer.
+I work with networks for a living, and in my own time I fuzz the open-source daemons that home, small-office and embedded networks run on: DHCP and DHCPv6 clients and servers, pppd, miniupnpd, a PTP implementation and libcsp (the CubeSat Space Protocol library). They have a lot in common. They are written in C, they are fed by whatever happens to be on the link, and they are poor targets for a "bytes in, parse, return" fuzzer.
 
 This post covers what has worked for me and what has not. It is about technique, not results. A few of the resulting fixes are already public and I link to them at the end. Anything still in coordinated disclosure is left out.
 
-The setup is modest: AFL++ and libFuzzer in network-less Docker containers, ASan/UBSan builds, a few commodity machines and a small Python orchestrator. I use an AI assistant (Claude) to help write harnesses and to do a first read of crash reports. Everything that leaves my machine I have reproduced and checked myself.
+The setup is deliberately simple: AFL++ and libFuzzer in network-less Docker containers, ASan/UBSan builds, a few commodity machines and a small Python orchestrator. I use an AI assistant (Claude) to help write harnesses and to do a first read of crash reports. Everything that leaves my machine I have reproduced and checked myself.
 
 ## 1. A daemon is a state machine, not a parser
 
