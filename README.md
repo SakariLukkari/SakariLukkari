@@ -1,5 +1,7 @@
 ## Hi, I'm Sakari 👋
 
+📝 **New post:** [Fuzzing network daemons: state, time and oracles](https://github.com/SakariLukkari/SakariLukkari/blob/main/posts/2026-12_fuzzing-network-daemons.md) (December 2026)
+
 Network and security specialist from Finland. In my own time I fuzz and harden the open-source software that home and small-office networks run on: routers, DHCP clients and servers, PPP, port mapping, time sync and small embedded protocol stacks.
 
 ### What I work on
@@ -18,10 +20,11 @@ Network and security specialist from Finland. In my own time I fuzz and harden t
 
 More will be listed here once fixes are public.
 
-### Writing
-- [Fuzzing network daemons: state, time and oracles](posts/2026-12_fuzzing-network-daemons.md) (December 2026)
 
 ### Tools I use
 `AFL++` · `libFuzzer` · `ASan/UBSan` · `llvm-cov` · `Docker` · `C` · `Python` · `Linux networking`
 
 *I work with AI assistance (Claude Code). I run and check every result myself before it goes to a maintainer.*
+
+### Writing
+- [Fuzzing network daemons: state, time and oracles](https://github.com/SakariLukkari/SakariLukkari/blob/main/posts/2026-12_fuzzing-network-daemons.md) (December 2026)
